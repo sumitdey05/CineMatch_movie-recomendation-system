@@ -60,7 +60,7 @@ pip install -r requirements.txt
 3. Get a free key from [OMDb](https://www.omdbapi.com/apikey.aspx) and create `.streamlit/secrets.toml`:
 
 ```toml
-OMDB_API_KEY = "your_key"
+OMDB_API_KEY = "http://www.omdbapi.com/?i=tt3896198&apikey=85c4e58"
 ```
 
 4. Run the app:
@@ -68,10 +68,6 @@ OMDB_API_KEY = "your_key"
 ```bash
 streamlit run streamlit_app.py
 ```
-
-## 🙏 Credits
-
-Built on the [Movie Recommendation System](https://github.com/roshanchourasia001/movie-recomendations-system) by Roshan Chourasia. This version adds weighted matching, score explanations, movie mix, filters, a watchlist, a new interface and OMDb posters.
 
 Movie data: TMDB 5000 dataset.
 
