@@ -1,107 +1,84 @@
-# 🎬 Movie Recommendation System
-![movie_recommendation](static/movie_rec01.png)
+# 🎬 CineMatch: Movie Recommendation System
 
-A Machine Learning-based Movie Recommendation System that suggests movies similar to the one selected by the user. The project uses movie metadata and similarity scores to recommend relevant movies and display their posters.
-
-## 🚀 Live Demo
-
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://your-app-url.streamlit.app)
-
-<p align="center">
-  <a href="https://movie-recomendations-system.streamlit.app/">
-    <img src="static/click.webp" alt="IPL Score Predictor" width="300">
-  </a>
-</p>
-
-
+A content-based movie recommender built with Python and Streamlit. Pick a movie you like and CineMatch suggests similar ones, with the reason for each pick.
 
 ## 🚀 Features
 
-* Recommend movies based on similarity scores
-* User-friendly interface
-* Fetch movie posters dynamically
-* Fast movie search and recommendations
-* Machine Learning-powered recommendation engine
-* Trailer of Each Movie
+* Recommendations from genres, themes, story, director and cast
+* Match score with a breakdown for every suggestion
+* Movie mix: blend up to five favourites
+* Filters by rating and genre
+* Watchlist you can download
+* Movie posters and trailer search links
+* Dark, card-based interface
+
+## 🧠 How It Works
+
+Each part of two movies is compared using TF-IDF and cosine similarity, then weighted:
+
+| Part | Weight |
+|---|---|
+| Genres | 30% |
+| Themes (keywords) | 25% |
+| Story (overview) | 20% |
+| Director | 15% |
+| Cast | 10% |
+
+The match score shows how much two movies have in common. It is not a measure of accuracy.
 
 ## 🛠️ Technologies Used
 
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* Streamlit
-* TMDB API
+Python, Pandas, Scikit-learn, Streamlit, OMDb API
 
 ## 📂 Project Structure
 
 ```text
-movie-recomder-system/
-│
+CineMatch/
 ├── streamlit_app.py
-├── movie_list.pkl
-├── similarity.pkl
+├── tmdb_5000_movies.csv
+├── tmdb_5000_credits.csv
 ├── requirements.txt
-├── main.ipynb
+├── run.bat
 └── README.md
 ```
 
 ## ⚙️ Installation
 
-![use](static/movie_rec.jpg)
-
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/roshanchourasia001/movie_recomendation_system.git
+git clone https://github.com/sumitdey05/CineMatch-app.git
+cd CineMatch-app
 ```
 
-2. Navigate to the project directory:
-
-```bash
-cd movie_recomendation_system
-```
-
-3. Install dependencies:
+2. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Run the application:
+3. Get a free key from [OMDb](https://www.omdbapi.com/apikey.aspx) and create `.streamlit/secrets.toml`:
+
+```toml
+OMDB_API_KEY = "your_key"
+```
+
+4. Run the app:
 
 ```bash
 streamlit run streamlit_app.py
 ```
 
-## 📸 Demo
+## 🙏 Credits
 
-![ss1](static/ss1.png)
-![ss0](static/ss0.png)
+Built on the [Movie Recommendation System](https://github.com/roshanchourasia001/movie-recomendations-system) by Roshan Chourasia. This version adds weighted matching, score explanations, movie mix, filters, a watchlist, a new interface and OMDb posters.
 
+Movie data: TMDB 5000 dataset.
 
-## 📈 How It Works
-![working](static/movie_rec02.jpg)
+## 🤝 Connect With Me
 
-1. User selects a movie.
-2. The system calculates similarity scores.
-3. Top similar movies are retrieved.
-4. Movie posters and recommendations are displayed.
+**Sumit Dey**
 
-## 🤝 Contributing
+📌 LinkedIn: [www.linkedin.com/in/sumit-dey-3686842a3](https://www.linkedin.com/in/sumit-dey-3686842a3)
 
-![roshan](static/coding.gif)
-
-Contributions are welcome! Feel free to fork the repository and submit a pull request.
-
-
-## Connect With Me
-
-If you found this project helpful, feel free to connect with me and follow my work:
-
- 📌LinkedIn: https://www.linkedin.com/in/roshan-chourasia-122a8b252
-
-💼 GitHub: https://github.com/roshanchourasia001
-
-⭐ Don't forget to star this repository if you found it useful!
-
+💼 GitHub: [github.com/sumitdey05](https://github.com/sumitdey05)
